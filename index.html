@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayon Deb | Architecture Portfolio</title>
+  <meta name="description" content="Ayon Deb architecture, BIM and selected works portfolio." />
+  <style>
+    :root {
+      --bg: #f7f3ea;
+      --text: #121212;
+      --muted: rgba(18,18,18,.66);
+      --card: rgba(255,255,255,.72);
+      --border: rgba(18,18,18,.12);
+      --invert: #08090b;
+      --invertText: #fff;
+      --accent: #b66c42;
+      --shadow: 0 24px 80px rgba(0,0,0,.13);
+    }
+    html.dark {
+      --bg: #08090b;
+      --text: #fff;
+      --muted: rgba(255,255,255,.68);
+      --card: rgba(255,255,255,.06);
+      --border: rgba(255,255,255,.12);
+      --invert: #fff;
+      --invertText: #08090b;
+      --accent: #f0a46d;
+      --shadow: 0 24px 90px rgba(0,0,0,.42);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background .35s ease, color .35s ease;
+    }
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      width: 520px;
+      height: 520px;
+      border-radius: 999px;
+      filter: blur(90px);
+      opacity: .25;
+      z-index: -1;
+      pointer-events: none;
+    }
+    body::before { right: -170px; top: -160px; background: #58c7ec; }
+    body::after { left: -170px; bottom: -180px; background: #f18a4c; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(1180px, calc(100% - 36px)); margin: 0 auto; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg) 72%, transparent);
+      backdrop-filter: blur(22px);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 16px;
+      display: grid; place-items: center;
+      background: var(--invert); color: var(--invertText);
+      font-weight: 800; letter-spacing: -.03em;
+      box-shadow: var(--shadow);
+    }
+    .brand b { display:block; font-size: 14px; }
+    .brand span { display:block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .navlinks {
+      display: flex; gap: 4px; padding: 5px; border: 1px solid var(--border);
+      border-radius: 999px; background: var(--card);
+    }
+    .navlinks a, .theme, .menuBtn {
+      border: 0; cursor: pointer;
+      border-radius: 999px; padding: 10px 15px;
+      background: transparent; color: var(--text);
+      font-size: 14px;
+    }
+    .navlinks a:hover { background: var(--invert); color: var(--invertText); }
+    .theme, .menuBtn { border: 1px solid var(--border); background: var(--card); min-width: 43px; min-height: 43px; }
+    .menuBtn { display: none; }
+    .mobile { display: none; padding: 0 0 14px; }
+    .mobile a { display: block; padding: 13px 16px; border-radius: 16px; color: var(--muted); }
+    .mobile a:hover { background: var(--card); color: var(--text); }
+    .hero { min-height: 88vh; display: grid; grid-template-columns: 1.05fr .95fr; gap: 46px; align-items: center; padding: 56px 0 86px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 15px; border: 1px solid var(--border); border-radius: 999px;
+      background: var(--card); color: var(--muted); font-size: 14px;
+      animation: rise .7s ease both;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
+    h1 {
+      margin: 24px 0 0;
+      font-size: clamp(48px, 8vw, 104px);
+      line-height: .92;
+      letter-spacing: -.075em;
+      max-width: 840px;
+      animation: rise .8s ease both .08s;
+    }
+    .lead {
+      margin: 28px 0 0; max-width: 720px;
+      color: var(--muted); font-size: clamp(17px, 2vw, 21px); line-height: 1.75;
+      animation: rise .8s ease both .16s;
+    }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; animation: rise .8s ease both .24s; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 15px 21px; border-radius: 999px;
+      border: 1px solid var(--border); font-weight: 700; font-size: 14px;
+      background: var(--card);
+      transition: transform .2s ease, background .2s ease;
+    }
+    .btn.primary { background: var(--invert); color: var(--invertText); }
+    .btn:hover { transform: translateY(-2px); }
+    .stats { display:grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 44px; }
+    .stat, .card, .profileBox, .case, .cta {
+      border: 1px solid var(--border); background: var(--card);
+      backdrop-filter: blur(18px);
+      border-radius: 28px;
+    }
+    .stat { padding: 20px; }
+    .stat b { font-size: 31px; letter-spacing: -.04em; }
+    .stat span { display:block; margin-top: 6px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .16em; }
+    .heroImg {
+      padding: 12px; border: 1px solid var(--border); border-radius: 34px;
+      background: var(--card); box-shadow: var(--shadow);
+      animation: floatIn .9s ease both .16s;
+    }
+    .heroImg figure { position:relative; margin:0; overflow:hidden; border-radius: 24px; height: 560px; }
+    .heroImg img { width:100%; height:100%; object-fit:cover; }
+    .caption {
+      position:absolute; left:22px; right:22px; bottom:22px;
+      padding: 20px; border-radius: 22px;
+      background: rgba(0,0,0,.62); color: white;
+      border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(18px);
+    }
+    .caption small, .eyebrow { display:block; text-transform:uppercase; letter-spacing:.22em; color: var(--muted); font-size:12px; }
+    .caption small { color: rgba(255,255,255,.66); }
+    .caption h2 { margin: 8px 0 6px; font-size: 26px; letter-spacing: -.03em; }
+    .caption p { margin:0; color: rgba(255,255,255,.75); line-height:1.55; font-size:14px; }
+    section { padding: 80px 0; }
+    .sectionHead { display:flex; align-items:flex-end; justify-content:space-between; gap:22px; margin-bottom:34px; }
+    .sectionHead h2 { margin: 8px 0 0; font-size: clamp(40px, 6vw, 72px); letter-spacing:-.06em; line-height:.95; }
+    .filters { display:flex; gap:8px; overflow-x:auto; padding:5px; border-radius:999px; border:1px solid var(--border); background:var(--card); }
+    .filter { border:0; white-space:nowrap; padding:10px 14px; border-radius:999px; background:transparent; color:var(--muted); cursor:pointer; }
+    .filter.active { background:var(--invert); color:var(--invertText); }
+    .grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:18px; }
+    .card { overflow:hidden; cursor:pointer; transition: transform .25s ease, box-shadow .25s ease; }
+    .card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .thumb { position:relative; height: 285px; overflow:hidden; background:#ddd; }
+    .thumb img { width:100%; height:100%; object-fit:cover; transition: transform .65s ease; }
+    .card:hover .thumb img { transform: scale(1.08); }
+    .shade { position:absolute; inset:0; background: linear-gradient(to top, rgba(0,0,0,.78), rgba(0,0,0,.04) 65%); }
+    .badge { position:absolute; top:16px; left:16px; background:rgba(255,255,255,.92); color:#111; border-radius:999px; padding:7px 11px; font-size:12px; font-weight:700; }
+    .thumbText { position:absolute; left:18px; right:18px; bottom:18px; color:white; }
+    .thumbText small { text-transform:uppercase; letter-spacing:.16em; color:rgba(255,255,255,.7); font-size:11px; }
+    .thumbText h3 { margin:7px 0 0; font-size:24px; line-height:1.05; letter-spacing:-.04em; }
+    .cardBody { padding:20px; }
+    .cardBody p { margin:0; color:var(--muted); line-height:1.65; font-size:14px; }
+    .cardFoot { display:flex; align-items:center; justify-content:space-between; margin-top:18px; font-size:14px; }
+    .case { display:grid; grid-template-columns:.95fr 1.05fr; overflow:hidden; }
+    .caseVisual { min-height:480px; position:relative; background:#ddd; }
+    .caseVisual img { width:100%; height:100%; object-fit:cover; }
+    .videoSlot { position:absolute; top:20px; left:20px; border:0; border-radius:999px; padding:12px 16px; background:rgba(0,0,0,.68); color:white; backdrop-filter:blur(12px); }
+    .caseInfo { padding:42px; }
+    .caseInfo h3 { margin: 14px 0 0; font-size: clamp(34px, 5vw, 56px); line-height:.98; letter-spacing:-.06em; }
+    .caseInfo p { color:var(--muted); line-height:1.75; font-size:17px; }
+    .infoGrid { display:grid; grid-template-columns: repeat(2, 1fr); gap:12px; margin-top:26px; }
+    .info { border:1px solid var(--border); border-radius:22px; padding:17px; background:rgba(255,255,255,.04); }
+    .info small { display:block; color:var(--muted); margin-bottom:8px; }
+    .tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:24px; }
+    .tag { border:1px solid var(--border); color:var(--muted); border-radius:999px; padding:8px 11px; font-size:12px; }
+    .profileGrid { display:grid; grid-template-columns:.85fr 1.15fr; gap:20px; }
+    .profileBox { padding:32px; }
+    .profileBox h2, .profileBox h3 { letter-spacing:-.05em; }
+    .profileBox h2 { font-size:44px; margin:10px 0 18px; }
+    .profileBox p { color:var(--muted); line-height:1.75; }
+    .timeline { display:grid; gap:12px; }
+    .job { display:flex; justify-content:space-between; gap:12px; border:1px solid var(--border); border-radius:22px; padding:18px; }
+    .job small { color:var(--muted); }
+    .skillWrap { display:flex; gap:8px; flex-wrap:wrap; margin-top:18px; }
+    .skill { background: rgba(127,127,127,.14); border-radius:999px; padding:9px 12px; font-size:13px; }
+    .bim {
+      display:grid; grid-template-columns:1fr 1.2fr;
+      overflow:hidden; border-radius:34px; background:#050505; color:white; border:1px solid rgba(255,255,255,.12);
+    }
+    .bimText { padding:48px; }
+    .bimText h2 { font-size:clamp(38px, 5vw, 66px); line-height:.96; letter-spacing:-.06em; margin:14px 0; }
+    .bimText p { color:rgba(255,255,255,.68); line-height:1.75; }
+    .bimGrid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:24px; }
+    .bimGrid div { border:1px solid rgba(255,255,255,.12); border-radius:20px; padding:18px; background:rgba(255,255,255,.06); }
+    .bimVisual { min-height:440px; position:relative; overflow:hidden; background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.23), transparent 28%), linear-gradient(135deg,#111827,#020617); }
+    .cube { position:absolute; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.1); backdrop-filter:blur(10px); border-radius:32px; animation: float 7s ease-in-out infinite; }
+    .cube.one { width:210px; height:210px; top:20%; left:16%; }
+    .cube.two { width:260px; height:260px; right:14%; bottom:16%; animation-delay:-2s; }
+    .boxIcon { position:absolute; inset:0; display:grid; place-items:center; font-size:86px; }
+    .cta { text-align:center; padding:58px 28px; }
+    .cta h2 { margin:0 auto; max-width:820px; font-size:clamp(40px, 5.7vw, 72px); line-height:.95; letter-spacing:-.06em; }
+    .cta p { color:var(--muted); line-height:1.75; max-width:650px; margin:20px auto 0; }
+    footer { border-top:1px solid var(--border); color:var(--muted); text-align:center; padding:28px; font-size:14px; }
+    @keyframes rise { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes floatIn { from { opacity:0; transform:scale(.96) translateY(18px); } to { opacity:1; transform:scale(1) translateY(0); } }
+    @keyframes float { 0%,100% { transform:translateY(0) rotate(0deg); } 50% { transform:translateY(-18px) rotate(1.5deg); } }
+    @media (max-width: 950px) {
+      .navlinks { display:none; }
+      .menuBtn { display:inline-block; }
+      .mobile.open { display:block; }
+      .hero, .case, .profileGrid, .bim { grid-template-columns:1fr; }
+      .hero { padding-top:34px; }
+      .heroImg figure { height: 470px; }
+      .grid { grid-template-columns:repeat(2,1fr); }
+      .stats { grid-template-columns:repeat(2,1fr); }
+      .sectionHead { align-items:flex-start; flex-direction:column; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 24px, 1180px); }
+      .brand span { max-width: 160px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      h1 { font-size: 52px; }
+      .heroImg figure { height: 390px; }
+      .grid { grid-template-columns:1fr; }
+      .infoGrid, .bimGrid { grid-template-columns:1fr; }
+      .caseInfo, .profileBox, .bimText { padding:24px; }
+      .thumb { height: 270px; }
+      .job { flex-direction:column; }
+      .actions .btn { width:100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container nav">
+      <a class="brand" href="#top">
+        <div class="logo">AD</div>
+        <div><b>Ayon Deb</b><span>Architecture • BIM • Selected Works</span></div>
+      </a>
+      <div class="navlinks">
+        <a href="#work">Work</a>
+        <a href="#profile">Profile</a>
+        <a href="#bim">BIM</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <button class="theme" id="themeBtn" aria-label="Toggle dark mode">☾</button>
+        <button class="menuBtn" id="menuBtn" aria-label="Toggle menu">☰</button>
+      </div>
+    </nav>
+    <div class="container mobile" id="mobileMenu">
+      <a href="#work">Work</a>
+      <a href="#profile">Profile</a>
+      <a href="#bim">BIM</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="container hero">
+      <div>
+        <div class="pill"><span class="dot"></span> Available for builder-side internship and BIM roles</div>
+        <h1>Architecture portfolio shaped around real project work.</h1>
+        <p class="lead">Construction Management Master's student at the University of Adelaide with a Bachelor of Architecture and four years of experience in design, documentation, BIM coordination, site supervision and project delivery.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">View Selected Works ↗</a>
+          <a class="btn" href="mailto:ayonarc16@gmail.com">Email Ayon</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>4+</b><span>Years Experience</span></div>
+          <div class="stat"><b>20+</b><span>Selected Works</span></div>
+          <div class="stat"><b>BIM</b><span>Revit + ACC</span></div>
+          <div class="stat"><b>2026</b><span>MCM Expected</span></div>
+        </div>
+      </div>
+      <div class="heroImg">
+        <figure>
+          <img src="assets/ayon/page_1.jpg" alt="Ayon Deb portfolio cover">
+          <figcaption class="caption">
+            <small>Original Portfolio Cover</small>
+            <h2>Ayon Deb — Selected Works</h2>
+            <p>Using images extracted from the supplied PDF portfolio.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="work" class="container">
+      <div class="sectionHead">
+        <div>
+          <span class="eyebrow">Selected Work</span>
+          <h2>Project archive</h2>
+        </div>
+        <div class="filters" id="filters"></div>
+      </div>
+      <div class="grid" id="projectGrid"></div>
+    </section>
+
+    <section class="container">
+      <article class="case" id="caseDetail"></article>
+    </section>
+
+    <section id="profile" class="container profileGrid">
+      <div class="profileBox">
+        <span class="eyebrow">Profile</span>
+        <h2>About Ayon</h2>
+        <p>Construction Management Master's student at the University of Adelaide with a Bachelor of Architecture and four years' experience in design, documentation, and project delivery - including running his own architectural practice in Bangladesh, leading projects from client pitch through to handover.</p>
+        <div class="infoGrid">
+          <div class="info"><small>Education</small><b>Master of Construction Management - University of Adelaide, expected 2026</b></div>
+          <div class="info"><small>Bachelor</small><b>Bachelor of Architecture - Shahjalal University of Science and Technology</b></div>
+          <div class="info"><small>Email</small><b>ayonarc16@gmail.com</b></div>
+          <div class="info"><small>Location</small><b>Adelaide, South Australia</b></div>
+        </div>
+      </div>
+      <div>
+        <div class="profileBox">
+          <h3>Experience</h3>
+          <div class="timeline">
+            <div class="job"><div><b>Principal Architect</b><br><small>Arch.Innovate, Bangladesh</small></div><small>2020 - 2024</small></div>
+            <div class="job"><div><b>Junior Architect</b><br><small>Aloy</small></div><small>May 2023 - May 2024</small></div>
+            <div class="job"><div><b>Architectural Consultant</b><br><small>Parafit Associates Limited, Chittagong</small></div><small>Sep 2022 - Jul 2024</small></div>
+          </div>
+        </div>
+        <br>
+        <div class="profileBox">
+          <h3>Technical toolkit</h3>
+          <div class="skillWrap">
+            <span class="skill">AutoCAD</span><span class="skill">SketchUp</span><span class="skill">Revit</span><span class="skill">BIM Standards</span><span class="skill">Autodesk Construction Cloud</span><span class="skill">Navisworks</span><span class="skill">Lumion</span><span class="skill">Photoshop</span><span class="skill">Illustrator</span><span class="skill">Construction Drawings</span><span class="skill">Budgeting</span><span class="skill">Scheduling</span><span class="skill">Contractor Coordination</span><span class="skill">Site Supervision</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bim" class="container">
+      <div class="bim">
+        <div class="bimText">
+          <span class="eyebrow">BIM + 3D Workflow</span>
+          <h2>Prepared for models, walkthroughs and project videos.</h2>
+          <p>This section is ready for Revit models, construction sequence videos, Lumion walkthroughs, embedded YouTube/Vimeo reels, or interactive 3D model links.</p>
+          <div class="bimGrid">
+            <div>Revit model gallery</div>
+            <div>Clash detection reels</div>
+            <div>Lumion walkthroughs</div>
+            <div>Drawing documentation</div>
+          </div>
+        </div>
+        <div class="bimVisual">
+          <div class="cube one"></div>
+          <div class="cube two"></div>
+          <div class="boxIcon">▧</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="container">
+      <div class="cta">
+        <h2>Architecture, BIM and project delivery portfolio.</h2>
+        
+        <div class="actions" style="justify-content:center">
+          <a class="btn primary" href="mailto:ayonarc16@gmail.com">Email Ayon ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Ayon Deb. Architecture, BIM and selected works portfolio.</footer>
+
+  <script>
+    const projects = [
+      {title:"Redevelopment of Bithangal Temple Complex", category:"Academic", location:"Habiganj, Sylhet", year:"2021", role:"Design Development, Policy Making & Presentation", image:"assets/ayon/page_4.jpg", media:"Original portfolio board", feature:"Thesis-led heritage conservation project", tags:["Heritage","Adaptive Reuse","Masterplan","Documentation"], description:"Heritage redevelopment proposal for a recognised 400-year-old temple complex, combining documentation, restoration, adaptive reuse, cultural preservation and visitor infrastructure.", gallery:["assets/ayon/page_4.jpg","assets/ayon/page_5.jpg","assets/ayon/page_6.jpg","assets/ayon/page_7.jpg","assets/ayon/page_8.jpg","assets/ayon/page_9.jpg","assets/ayon/page_10.jpg","assets/ayon/page_11.jpg"]},
+      {title:"Multi-Level Housing for Middle Income Group", category:"Academic", location:"Habiganj, Sylhet", year:"2021", role:"Design Development, Policy Making & Presentation", image:"assets/ayon/page_12.jpg", media:"Original portfolio board", feature:"Residential planning and environmental response", tags:["Housing","Community","Climate Response","Post-COVID Design"], description:"Residential community proposal for approximately 70 families, focused on affordability, daylight, ventilation, shared amenities and post-pandemic community life.", gallery:["assets/ayon/page_12.jpg","assets/ayon/page_13.jpg","assets/ayon/page_14.jpg","assets/ayon/page_15.jpg"]},
+      {title:"Office Building BIM Model", category:"BIM", location:"Autodesk Revit Workflow", year:"2024", role:"3D BIM Model, Documentation, Wall Sections & Façade Detailing", image:"assets/ayon/page_17.jpg", media:"BIM board", feature:"BIM-based documentation workflow", tags:["Revit","BIM","Construction Documentation","Façade"], description:"Contemporary office building developed using Autodesk Revit with coordinated plans, sections, elevations, documentation and architectural visualisation.", gallery:["assets/ayon/page_17.jpg","assets/ayon/page_18.jpg"]},
+      {title:"Mental Health Unit BIM Coordination", category:"BIM", location:"BIM 360 / Autodesk Construction Cloud", year:"2024", role:"Documentation Management, Design Collaboration, Model Coordination & Clash Detection", image:"assets/ayon/page_19.jpg", media:"BIM / Video-ready slot", feature:"Federated model and clash detection workflow", tags:["Autodesk Construction Cloud","Clash Detection","Navisworks","Coordination"], description:"BIM coordination workflow showing shared collaboration folders, model consumption, coordination space setup and clash detection across disciplines.", gallery:["assets/ayon/page_19.jpg","assets/ayon/page_20.jpg","assets/ayon/page_21.jpg","assets/ayon/page_22.jpg","assets/ayon/page_23.jpg","assets/ayon/page_24.jpg","assets/ayon/page_25.jpg"]},
+      {title:"Urban Ramble - 15-Minute City", category:"Competition", location:"Busan, South Korea", year:"2021", role:"Design Development, Policy Making & Presentation", image:"assets/ayon/page_27.jpg", media:"Competition board", feature:"Honourable Mention - Busan Architecture Festival", tags:["Honourable Mention","Urban Design","Walkability","Competition"], description:"International idea competition proposal for a walkable Busan with elevated, ground and tunnel pedestrian layers. Honourable Mention submission.", gallery:["assets/ayon/page_27.jpg","assets/ayon/page_28.jpg"]},
+      {title:"Belongings, Homely Intimate Space Enthusiasm", category:"Competition", location:"Senegal", year:"2021", role:"Design Development, Policy Making & Presentation", image:"assets/ayon/page_29.jpg", media:"Competition board", feature:"Child-scaled climate-responsive school", tags:["School Design","Climate","Community","Kaira Looro"], description:"Primary school design shaped around belonging, intimacy, natural ventilation, shaded courtyards and culturally familiar spatial planning.", gallery:["assets/ayon/page_29.jpg","assets/ayon/page_30.jpg"]},
+      {title:"Community Justice Center", category:"Competition", location:"Sylhet, Bangladesh", year:"2021", role:"Design Development, 3D Modelling & Presentation", image:"assets/ayon/page_31.jpg", media:"3D / Competition board", feature:"Civic design and social trust building", tags:["Justice","Public Architecture","Courtyard","Community"], description:"Community justice and support centre designed around an inclusive civic courtyard, transparency, public participation and social trust.", gallery:["assets/ayon/page_31.jpg","assets/ayon/page_32.jpg"]},
+      {title:"Conference Room - Deputy Commissioner's Office", category:"Professional", location:"Habiganj, Bangladesh", year:"2020", role:"Design, Documentation & Site Supervision", image:"assets/ayon/page_34.jpg", media:"Professional built work", feature:"Independent delivery during architecture studies", tags:["Interior","Government","Cultural Identity","Built Work"], description:"Built interior design project for a 30-person government conference room, reinterpreting local vernacular paneling and regional landmarks.", gallery:["assets/ayon/page_34.jpg","assets/ayon/page_35.jpg"]},
+      {title:"Surma Bus Stop Renovation", category:"Professional", location:"Chunarughat, Habiganj, Sylhet", year:"2023", role:"Design, Documentation & Site Supervision", image:"assets/ayon/page_36.jpg", media:"Built work / Video-ready slot", feature:"Context-led public renovation", tags:["Public Architecture","Renovation","Community","Built Work"], description:"Renovation of an abandoned bus stop into a public pause point, integrating local tea-worker language calligraphy, brick detailing and income-generating food stall.", gallery:["assets/ayon/page_36.jpg","assets/ayon/page_37.jpg"]},
+      {title:"Duplex Residential Drafting - Australia", category:"Professional", location:"Australia", year:"2020", role:"Architectural Documentation", image:"assets/ayon/page_38.jpg", media:"Documentation board", feature:"Australian residential drafting exposure", tags:["Residential","Drafting","Australian Standards","Freelance"], description:"Freelance residential drafting project including floor plans, sections and roof framing details prepared for an Australian client.", gallery:["assets/ayon/page_38.jpg","assets/ayon/page_39.jpg"]},
+      {title:"Architectural Photography", category:"Photography", location:"Selected Visual Studies", year:"Ongoing", role:"Photography & Visual Composition", image:"assets/ayon/page_40.jpg", media:"Photo series", feature:"Visual storytelling beyond drawings", tags:["Photography","Composition","Light","Atmosphere"], description:"Visual studies exploring atmosphere, composition, scale, light, shadow and human presence in space.", gallery:["assets/ayon/page_40.jpg","assets/ayon/page_41.jpg","assets/ayon/page_42.jpg","assets/ayon/page_43.jpg"]},
+    ];
+
+    const categories = ["All", "Academic", "BIM", "Competition", "Professional", "Photography"];
+    let activeCategory = "All";
+    let selectedProject = projects[0];
+
+    const grid = document.getElementById("projectGrid");
+    const filters = document.getElementById("filters");
+    const caseDetail = document.getElementById("caseDetail");
+
+    function renderFilters() {
+      filters.innerHTML = categories.map(cat => `<button class="filter ${cat === activeCategory ? "active" : ""}" data-cat="${cat}">${cat}</button>`).join("");
+      document.querySelectorAll(".filter").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderFilters();
+          renderGrid();
+        });
+      });
+    }
+
+    function renderGrid() {
+      const filtered = activeCategory === "All" ? projects : projects.filter(p => p.category === activeCategory);
+      grid.innerHTML = filtered.map((p, i) => `
+        <article class="card" data-title="${p.title}" style="animation: rise .45s ease both ${i * .035}s">
+          <div class="thumb">
+            <img src="${p.image}" alt="${p.title}" loading="lazy">
+            <div class="shade"></div>
+            <div class="badge">${p.category}</div>
+            <div class="thumbText">
+              <small>${p.media}</small>
+              <h3>${p.title}</h3>
+            </div>
+          </div>
+          <div class="cardBody">
+            <p>${p.description}</p>
+            <div class="cardFoot"><span>${p.year}</span><b>View case ›</b></div>
+          </div>
+        </article>
+      `).join("");
+      document.querySelectorAll(".card").forEach(card => {
+        card.addEventListener("click", () => {
+          selectedProject = projects.find(p => p.title === card.dataset.title);
+          renderCase();
+          document.getElementById("caseDetail").scrollIntoView({behavior:"smooth", block:"start"});
+        });
+      });
+    }
+
+    function renderCase() {
+      const p = selectedProject;
+      caseDetail.innerHTML = `
+        <div class="caseVisual">
+          <img src="${p.image}" alt="${p.title}">
+          <button class="videoSlot">▶ Future video / walkthrough slot</button>
+        </div>
+        <div class="caseInfo">
+          <span class="eyebrow">Featured case detail</span>
+          <h3>${p.title}</h3>
+          <p>${p.description}</p>
+          <div class="infoGrid">
+            <div class="info"><small>Location</small><b>${p.location}</b></div>
+            <div class="info"><small>Year</small><b>${p.year}</b></div>
+            <div class="info"><small>Role</small><b>${p.role}</b></div>
+            <div class="info"><small>Focus</small><b>${p.feature}</b></div>
+          </div>
+          <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+          <div class="skillWrap" style="margin-top:26px">
+            ${p.gallery.map((g, idx) => `<a href="${g}" target="_blank" class="skill">Open board ${idx + 1}</a>`).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    const themeBtn = document.getElementById("themeBtn");
+    function setTheme(dark) {
+      document.documentElement.classList.toggle("dark", dark);
+      themeBtn.textContent = dark ? "☀" : "☾";
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    }
+    setTheme(localStorage.getItem("theme") !== "light");
+    themeBtn.addEventListener("click", () => setTheme(!document.documentElement.classList.contains("dark")));
+
+    document.getElementById("menuBtn").addEventListener("click", () => {
+      document.getElementById("mobileMenu").classList.toggle("open");
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderFilters();
+    renderGrid();
+    renderCase();
+  </script>
+</body>
+</html>
